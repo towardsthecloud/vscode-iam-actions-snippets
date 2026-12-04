@@ -2,6 +2,11 @@ Changelog
 =========
 
 
+1.108.0 (2026-11-27)
+--------------------
+- Build: auto-update snippets to version: 1.108.0. [Github Actions]
+
+
 1.107.0 (2026-11-20)
 --------------------
 - Build: auto-update snippets to version: 1.107.0. [Github Actions]
