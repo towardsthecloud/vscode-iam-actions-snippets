@@ -2113,6 +2113,19 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-action-DeleteAlternateContact"
       },
+      "DeleteMpaConfiguration": {
+        "access_level": "Write",
+        "action_name": "account:DeleteMpaConfiguration",
+        "condition_keys": [],
+        "description": "Grants permission to remove MPA protection from the caller's management account",
+        "resource_types": [
+          {
+            "name": "account",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-resource-account"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-action-DeleteMpaConfiguration"
+      },
       "DisableRegion": {
         "access_level": "Write",
         "action_name": "account:DisableRegion",
@@ -2229,6 +2242,19 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-action-GetGovCloudAccountInformation"
+      },
+      "GetMpaConfiguration": {
+        "access_level": "Read",
+        "action_name": "account:GetMpaConfiguration",
+        "condition_keys": [],
+        "description": "Grants permission to retrieve the MPA configuration for the caller's management account",
+        "resource_types": [
+          {
+            "name": "account",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-resource-account"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-action-GetMpaConfiguration"
       },
       "GetPrimaryEmail": {
         "access_level": "Read",
@@ -2350,6 +2376,24 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-action-PutContactInformation"
+      },
+      "PutMpaConfiguration": {
+        "access_level": "Write",
+        "action_name": "account:PutMpaConfiguration",
+        "condition_keys": [
+          {
+            "name": "account:MpaApprovalTeamArn",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-account_MpaApprovalTeamArn"
+          }
+        ],
+        "description": "Grants permission to enable or update MPA protection for the caller's management account",
+        "resource_types": [
+          {
+            "name": "account",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-resource-account"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_account.html#list_account-action-PutMpaConfiguration"
       },
       "ReopenAccount": {
         "access_level": "Write",
@@ -97539,10 +97583,6 @@
           {
             "name": "userpool*",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html#list_cognito-idp-resource-userpool"
-          },
-          {
-            "name": "webacl*",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html#list_cognito-idp-resource-webacl"
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html#list_cognito-idp-action-AssociateWebACL"
@@ -98661,12 +98701,7 @@
         "action_name": "cognito-idp:ListResourcesForWebACL",
         "condition_keys": [],
         "description": "Grants permission to list the user pools that are associated with an AWS WAF web ACL",
-        "resource_types": [
-          {
-            "name": "webacl*",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html#list_cognito-idp-resource-webacl"
-          }
-        ],
+        "resource_types": [],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html#list_cognito-idp-action-ListResourcesForWebACL"
       },
       "ListTagsForResource": {
@@ -104438,6 +104473,66 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-CreateAgentStatus"
       },
+      "CreateAnalyticsDashboard": {
+        "access_level": "Write",
+        "action_name": "connect:CreateAnalyticsDashboard",
+        "condition_keys": [
+          {
+            "name": "aws:RequestTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_RequestTag___TagKey_"
+          },
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "aws:TagKeys",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_TagKeys"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to create an analytics dashboard in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-dashboard*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-CreateAnalyticsDashboard"
+      },
+      "CreateAnalyticsWidget": {
+        "access_level": "Write",
+        "action_name": "connect:CreateAnalyticsWidget",
+        "condition_keys": [
+          {
+            "name": "aws:RequestTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_RequestTag___TagKey_"
+          },
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "aws:TagKeys",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_TagKeys"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to create an analytics widget in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-widget*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-CreateAnalyticsWidget"
+      },
       "CreateAttachedFile": {
         "access_level": "Write",
         "action_name": "connect:CreateAttachedFile",
@@ -105615,6 +105710,50 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-DeactivateEvaluationForm"
       },
+      "DeleteAnalyticsDashboard": {
+        "access_level": "Write",
+        "action_name": "connect:DeleteAnalyticsDashboard",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to delete an analytics dashboard in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-dashboard*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-DeleteAnalyticsDashboard"
+      },
+      "DeleteAnalyticsWidget": {
+        "access_level": "Write",
+        "action_name": "connect:DeleteAnalyticsWidget",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to delete an analytics widget in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-widget*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-DeleteAnalyticsWidget"
+      },
       "DeleteAttachedFile": {
         "access_level": "Write",
         "action_name": "connect:DeleteAttachedFile",
@@ -106474,6 +106613,50 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-DescribeAgentStatus"
+      },
+      "DescribeAnalyticsDashboard": {
+        "access_level": "Read",
+        "action_name": "connect:DescribeAnalyticsDashboard",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to describe an analytics dashboard in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-dashboard*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-DescribeAnalyticsDashboard"
+      },
+      "DescribeAnalyticsWidget": {
+        "access_level": "Read",
+        "action_name": "connect:DescribeAnalyticsWidget",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to describe an analytics widget in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-widget*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-DescribeAnalyticsWidget"
       },
       "DescribeAttachedFilesConfiguration": {
         "access_level": "Read",
@@ -108248,6 +108431,28 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-ListAgentStatuses"
       },
+      "ListAnalyticsDashboards": {
+        "access_level": "List",
+        "action_name": "connect:ListAnalyticsDashboards",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to list analytics dashboards in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "instance*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-instance"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-ListAnalyticsDashboards"
+      },
       "ListAnalyticsDataAssociations": {
         "access_level": "List",
         "action_name": "connect:ListAnalyticsDataAssociations",
@@ -108291,6 +108496,28 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-ListAnalyticsDataLakeDataSets"
+      },
+      "ListAnalyticsWidgets": {
+        "access_level": "List",
+        "action_name": "connect:ListAnalyticsWidgets",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to list analytics widgets in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "instance*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-instance"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-ListAnalyticsWidgets"
       },
       "ListApprovedOrigins": {
         "access_level": "List",
@@ -109487,6 +109714,14 @@
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-agent-status"
           },
           {
+            "name": "analytics-dashboard",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          },
+          {
+            "name": "analytics-widget",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          },
+          {
             "name": "contact-evaluation",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-contact-evaluation"
           },
@@ -110122,6 +110357,58 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-SearchAgentStatuses"
+      },
+      "SearchAnalyticsDashboards": {
+        "access_level": "Read",
+        "action_name": "connect:SearchAnalyticsDashboards",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          },
+          {
+            "name": "connect:SearchTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_SearchTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to search analytics dashboards in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "instance*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-instance"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-SearchAnalyticsDashboards"
+      },
+      "SearchAnalyticsWidgets": {
+        "access_level": "Read",
+        "action_name": "connect:SearchAnalyticsWidgets",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          },
+          {
+            "name": "connect:SearchTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_SearchTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to search analytics widgets in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "instance*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-instance"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-SearchAnalyticsWidgets"
       },
       "SearchAvailablePhoneNumbers": {
         "access_level": "List",
@@ -111554,6 +111841,14 @@
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-agent-status"
           },
           {
+            "name": "analytics-dashboard",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          },
+          {
+            "name": "analytics-widget",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          },
+          {
             "name": "contact-evaluation",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-contact-evaluation"
           },
@@ -111756,6 +112051,14 @@
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-agent-status"
           },
           {
+            "name": "analytics-dashboard",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          },
+          {
+            "name": "analytics-widget",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          },
+          {
             "name": "contact-evaluation",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-contact-evaluation"
           },
@@ -111879,6 +112182,94 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-UpdateAgentStatus"
+      },
+      "UpdateAnalyticsDashboardContent": {
+        "access_level": "Write",
+        "action_name": "connect:UpdateAnalyticsDashboardContent",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to update the content of an analytics dashboard in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-dashboard*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-UpdateAnalyticsDashboardContent"
+      },
+      "UpdateAnalyticsDashboardMetadata": {
+        "access_level": "Write",
+        "action_name": "connect:UpdateAnalyticsDashboardMetadata",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to update the metadata of an analytics dashboard in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-dashboard*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-dashboard"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-UpdateAnalyticsDashboardMetadata"
+      },
+      "UpdateAnalyticsWidgetContent": {
+        "access_level": "Write",
+        "action_name": "connect:UpdateAnalyticsWidgetContent",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to update the content of an analytics widget in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-widget*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-UpdateAnalyticsWidgetContent"
+      },
+      "UpdateAnalyticsWidgetMetadata": {
+        "access_level": "Write",
+        "action_name": "connect:UpdateAnalyticsWidgetMetadata",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "connect:InstanceId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-connect_InstanceId"
+          }
+        ],
+        "description": "Grants permission to update the metadata of an analytics widget in an Amazon Connect instance",
+        "resource_types": [
+          {
+            "name": "analytics-widget*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-resource-analytics-widget"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_connect.html#list_connect-action-UpdateAnalyticsWidgetMetadata"
       },
       "UpdateAttachedFilesConfiguration": {
         "access_level": "Write",
@@ -115468,6 +115859,10 @@
         "action_name": "continuum:AssociateCollector",
         "condition_keys": [
           {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
+          {
             "name": "continuum:CollectorArn",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_CollectorArn"
           }
@@ -115484,7 +115879,12 @@
       "BatchDeletePentests": {
         "access_level": "Write",
         "action_name": "continuum:BatchDeletePentests",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to delete multiple penetration tests in a single request",
         "resource_types": [
           {
@@ -115497,7 +115897,12 @@
       "BatchGetPentestFindings": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestFindings",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple penetration test findings in a single request",
         "resource_types": [
           {
@@ -115510,7 +115915,12 @@
       "BatchGetPentestJobContentMetadata": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestJobContentMetadata",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve the content metadata of multiple penetration test jobs in a single request",
         "resource_types": [
           {
@@ -115523,7 +115933,12 @@
       "BatchGetPentestJobTasks": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestJobTasks",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple penetration test job tasks in a single request",
         "resource_types": [
           {
@@ -115536,7 +115951,12 @@
       "BatchGetPentestJobs": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestJobs",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple penetration test jobs in a single request",
         "resource_types": [
           {
@@ -115549,7 +115969,12 @@
       "BatchGetPentestLoginValidationRuns": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestLoginValidationRuns",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple login validation runs in a single request",
         "resource_types": [
           {
@@ -115562,7 +115987,12 @@
       "BatchGetPentestThreatModelRuns": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestThreatModelRuns",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple threat model runs in a single request",
         "resource_types": [
           {
@@ -115575,7 +116005,12 @@
       "BatchGetPentestThreats": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentestThreats",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple threats in a single request",
         "resource_types": [
           {
@@ -115588,7 +116023,12 @@
       "BatchGetPentests": {
         "access_level": "Read",
         "action_name": "continuum:BatchGetPentests",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to retrieve multiple penetration tests in a single request",
         "resource_types": [
           {
@@ -115619,7 +116059,12 @@
       "CreateCodeFinding": {
         "access_level": "Write",
         "action_name": "continuum:CreateCodeFinding",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to create a code finding in an environment",
         "resource_types": [
           {
@@ -115636,7 +116081,12 @@
       "CreateCodeScan": {
         "access_level": "Write",
         "action_name": "continuum:CreateCodeScan",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to start a code scan of an environment",
         "resource_types": [
           {
@@ -115653,7 +116103,20 @@
       "CreateCollector": {
         "access_level": "Write",
         "action_name": "continuum:CreateCollector",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:RequestTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_RequestTag___TagKey_"
+          },
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "aws:TagKeys",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_TagKeys"
+          }
+        ],
         "description": "Grants permission to create a collector",
         "resource_types": [
           {
@@ -115668,12 +116131,20 @@
         "action_name": "continuum:CreateEnvironment",
         "condition_keys": [
           {
-            "name": "continuum:RepositoryName",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_RepositoryName"
+            "name": "aws:RequestTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_RequestTag___TagKey_"
           },
           {
             "name": "aws:ResourceTag/${TagKey}",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "aws:TagKeys",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_TagKeys"
+          },
+          {
+            "name": "continuum:RepositoryName",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_RepositoryName"
           }
         ],
         "description": "Grants permission to create an environment",
@@ -115715,6 +116186,10 @@
           {
             "name": "integrations*",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-integrations"
+          },
+          {
+            "name": "private-connections",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-CreateIntegration"
@@ -115730,7 +116205,12 @@
       "CreatePentest": {
         "access_level": "Write",
         "action_name": "continuum:CreatePentest",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to create a penetration test in an environment",
         "resource_types": [
           {
@@ -115739,6 +116219,32 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-CreatePentest"
+      },
+      "CreatePrivateConnection": {
+        "access_level": "Write",
+        "action_name": "continuum:CreatePrivateConnection",
+        "condition_keys": [
+          {
+            "name": "aws:RequestTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_RequestTag___TagKey_"
+          },
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "aws:TagKeys",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_TagKeys"
+          }
+        ],
+        "description": "Grants permission to create a private connection",
+        "resource_types": [
+          {
+            "name": "private-connections*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-CreatePrivateConnection"
       },
       "CreateSupplyChainPolicy": {
         "access_level": "Write",
@@ -115821,7 +116327,12 @@
       "DeleteCollector": {
         "access_level": "Write",
         "action_name": "continuum:DeleteCollector",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to delete a collector",
         "resource_types": [
           {
@@ -115834,7 +116345,12 @@
       "DeleteEnvironment": {
         "access_level": "Write",
         "action_name": "continuum:DeleteEnvironment",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to delete an environment",
         "resource_types": [
           {
@@ -115861,6 +116377,24 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-DeleteIntegration"
+      },
+      "DeletePrivateConnection": {
+        "access_level": "Write",
+        "action_name": "continuum:DeletePrivateConnection",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to delete a private connection",
+        "resource_types": [
+          {
+            "name": "private-connections*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-DeletePrivateConnection"
       },
       "DeleteSupplyChainPolicy": {
         "access_level": "Write",
@@ -115920,6 +116454,10 @@
         "access_level": "Write",
         "action_name": "continuum:DisassociateCollector",
         "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
           {
             "name": "continuum:CollectorArn",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_CollectorArn"
@@ -115989,7 +116527,12 @@
       "GetCollector": {
         "access_level": "Read",
         "action_name": "continuum:GetCollector",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to get a collector",
         "resource_types": [
           {
@@ -116003,6 +116546,10 @@
         "access_level": "Read",
         "action_name": "continuum:GetCollectorDataAccessAuthorization",
         "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
           {
             "name": "continuum:EnvironmentArn",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_EnvironmentArn"
@@ -116020,7 +116567,12 @@
       "GetEnvironment": {
         "access_level": "Read",
         "action_name": "continuum:GetEnvironment",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to get an environment",
         "resource_types": [
           {
@@ -116056,10 +116608,69 @@
         "resource_types": [],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-GetPackageDecision"
       },
+      "GetPentestEstimate": {
+        "access_level": "Read",
+        "action_name": "continuum:GetPentestEstimate",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to get the estimate for a penetration test",
+        "resource_types": [
+          {
+            "name": "environments*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-GetPentestEstimate"
+      },
+      "GetPrivateConnection": {
+        "access_level": "Read",
+        "action_name": "continuum:GetPrivateConnection",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to get a private connection",
+        "resource_types": [
+          {
+            "name": "private-connections*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-GetPrivateConnection"
+      },
+      "GetProviderRegistrationManifest": {
+        "access_level": "Read",
+        "action_name": "continuum:GetProviderRegistrationManifest",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to retrieve the provider registration manifest used for browser-based integration registration",
+        "resource_types": [
+          {
+            "name": "integrations*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-integrations"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-GetProviderRegistrationManifest"
+      },
       "GetResourcePolicy": {
         "access_level": "Read",
         "action_name": "continuum:GetResourcePolicy",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to get the resource policy attached to a resource",
         "resource_types": [
           {
@@ -116129,7 +116740,12 @@
       "ListAssociatedCollectors": {
         "access_level": "List",
         "action_name": "continuum:ListAssociatedCollectors",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the collectors associated with an environment",
         "resource_types": [
           {
@@ -116142,7 +116758,12 @@
       "ListAssociatedEnvironments": {
         "access_level": "List",
         "action_name": "continuum:ListAssociatedEnvironments",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the environments associated with a collector",
         "resource_types": [
           {
@@ -116155,7 +116776,12 @@
       "ListCodeFindings": {
         "access_level": "List",
         "action_name": "continuum:ListCodeFindings",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the code findings in an environment",
         "resource_types": [
           {
@@ -116181,7 +116807,12 @@
       "ListCodeIssues": {
         "access_level": "List",
         "action_name": "continuum:ListCodeIssues",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the code issues in an environment",
         "resource_types": [
           {
@@ -116194,7 +116825,12 @@
       "ListCodeScans": {
         "access_level": "List",
         "action_name": "continuum:ListCodeScans",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the code scans of an environment",
         "resource_types": [
           {
@@ -116207,7 +116843,12 @@
       "ListCollectors": {
         "access_level": "List",
         "action_name": "continuum:ListCollectors",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list collectors",
         "resource_types": [
           {
@@ -116228,7 +116869,12 @@
       "ListEnvironments": {
         "access_level": "List",
         "action_name": "continuum:ListEnvironments",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list environments",
         "resource_types": [
           {
@@ -116267,7 +116913,12 @@
       "ListPentestActorMessages": {
         "access_level": "List",
         "action_name": "continuum:ListPentestActorMessages",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the MFA messages received for a penetration test actor at its service-generated address",
         "resource_types": [
           {
@@ -116280,7 +116931,12 @@
       "ListPentestDiscoveredDomains": {
         "access_level": "List",
         "action_name": "continuum:ListPentestDiscoveredDomains",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the domains discovered by a penetration test",
         "resource_types": [
           {
@@ -116293,7 +116949,12 @@
       "ListPentestDiscoveredEndpoints": {
         "access_level": "List",
         "action_name": "continuum:ListPentestDiscoveredEndpoints",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the endpoints discovered by a penetration test job",
         "resource_types": [
           {
@@ -116306,7 +116967,12 @@
       "ListPentestFindings": {
         "access_level": "List",
         "action_name": "continuum:ListPentestFindings",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list penetration test findings",
         "resource_types": [
           {
@@ -116319,7 +116985,12 @@
       "ListPentestIntegratedResources": {
         "access_level": "List",
         "action_name": "continuum:ListPentestIntegratedResources",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the integrated resources of an environment",
         "resource_types": [
           {
@@ -116332,7 +117003,12 @@
       "ListPentestJobTasks": {
         "access_level": "List",
         "action_name": "continuum:ListPentestJobTasks",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the tasks of a penetration test job",
         "resource_types": [
           {
@@ -116345,7 +117021,12 @@
       "ListPentestJobs": {
         "access_level": "List",
         "action_name": "continuum:ListPentestJobs",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list penetration test jobs",
         "resource_types": [
           {
@@ -116376,7 +117057,12 @@
       "ListPentestThreatModelRuns": {
         "access_level": "List",
         "action_name": "continuum:ListPentestThreatModelRuns",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list threat model runs",
         "resource_types": [
           {
@@ -116389,7 +117075,12 @@
       "ListPentestThreats": {
         "access_level": "List",
         "action_name": "continuum:ListPentestThreats",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list the threats found by a threat model run",
         "resource_types": [
           {
@@ -116402,7 +117093,12 @@
       "ListPentests": {
         "access_level": "List",
         "action_name": "continuum:ListPentests",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to list penetration tests",
         "resource_types": [
           {
@@ -116411,6 +117107,24 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-ListPentests"
+      },
+      "ListPrivateConnections": {
+        "access_level": "List",
+        "action_name": "continuum:ListPrivateConnections",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to list private connections",
+        "resource_types": [
+          {
+            "name": "private-connections*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-ListPrivateConnections"
       },
       "ListSupplyChainPolicies": {
         "access_level": "List",
@@ -116460,8 +117174,20 @@
         "description": "Grants permission to list tags for a Continuum resource",
         "resource_types": [
           {
+            "name": "collectors",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-collectors"
+          },
+          {
+            "name": "environments",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          },
+          {
             "name": "integrations",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-integrations"
+          },
+          {
+            "name": "private-connections",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
           },
           {
             "name": "supply-chain-policy",
@@ -116499,7 +117225,12 @@
       "PutResourcePolicy": {
         "access_level": "Write",
         "action_name": "continuum:PutResourcePolicy",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to attach a resource policy to a resource",
         "resource_types": [
           {
@@ -116509,18 +117240,51 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-PutResourcePolicy"
       },
+      "ResumePentestJob": {
+        "access_level": "Write",
+        "action_name": "continuum:ResumePentestJob",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to resume a paused or stopped penetration test job",
+        "resource_types": [
+          {
+            "name": "environments*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-ResumePentestJob"
+      },
       "StartIntegrationAuthorization": {
         "access_level": "Write",
         "action_name": "continuum:StartIntegrationAuthorization",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to start an OAuth authorization for a new integration",
-        "resource_types": [],
+        "resource_types": [
+          {
+            "name": "private-connections",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
+          }
+        ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-StartIntegrationAuthorization"
       },
       "StartPentestCodeRemediation": {
         "access_level": "Write",
         "action_name": "continuum:StartPentestCodeRemediation",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to start code remediation for penetration test findings",
         "resource_types": [
           {
@@ -116530,10 +117294,33 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-StartPentestCodeRemediation"
       },
+      "StartPentestEstimationRun": {
+        "access_level": "Write",
+        "action_name": "continuum:StartPentestEstimationRun",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to start an estimation run for a penetration test",
+        "resource_types": [
+          {
+            "name": "environments*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-StartPentestEstimationRun"
+      },
       "StartPentestJob": {
         "access_level": "Write",
         "action_name": "continuum:StartPentestJob",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to start a penetration test job",
         "resource_types": [
           {
@@ -116546,7 +117333,12 @@
       "StartPentestLoginValidationRun": {
         "access_level": "Write",
         "action_name": "continuum:StartPentestLoginValidationRun",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to start a login validation run for a penetration test",
         "resource_types": [
           {
@@ -116559,7 +117351,12 @@
       "StartPentestThreatModelRun": {
         "access_level": "Write",
         "action_name": "continuum:StartPentestThreatModelRun",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to start a threat model run for a penetration test",
         "resource_types": [
           {
@@ -116569,10 +117366,33 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-StartPentestThreatModelRun"
       },
+      "StopPentestEstimationRun": {
+        "access_level": "Write",
+        "action_name": "continuum:StopPentestEstimationRun",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to stop a running estimation run for the penetration test",
+        "resource_types": [
+          {
+            "name": "environments*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-StopPentestEstimationRun"
+      },
       "StopPentestJob": {
         "access_level": "Write",
         "action_name": "continuum:StopPentestJob",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to stop a running penetration test job",
         "resource_types": [
           {
@@ -116585,7 +117405,12 @@
       "StopPentestThreatModelRun": {
         "access_level": "Write",
         "action_name": "continuum:StopPentestThreatModelRun",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to stop a running threat model run",
         "resource_types": [
           {
@@ -116615,8 +117440,20 @@
         "description": "Grants permission to add tags to a Continuum resource",
         "resource_types": [
           {
+            "name": "collectors",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-collectors"
+          },
+          {
+            "name": "environments",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          },
+          {
             "name": "integrations",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-integrations"
+          },
+          {
+            "name": "private-connections",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
           },
           {
             "name": "supply-chain-policy",
@@ -116649,8 +117486,20 @@
         "description": "Grants permission to remove tags from a Continuum resource",
         "resource_types": [
           {
+            "name": "collectors",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-collectors"
+          },
+          {
+            "name": "environments",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-environments"
+          },
+          {
             "name": "integrations",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-integrations"
+          },
+          {
+            "name": "private-connections",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
           },
           {
             "name": "supply-chain-policy",
@@ -116670,7 +117519,12 @@
       "UpdateCollector": {
         "access_level": "Write",
         "action_name": "continuum:UpdateCollector",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to update a collector",
         "resource_types": [
           {
@@ -116685,12 +117539,12 @@
         "action_name": "continuum:UpdateEnvironment",
         "condition_keys": [
           {
-            "name": "continuum:RepositoryName",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_RepositoryName"
-          },
-          {
             "name": "aws:ResourceTag/${TagKey}",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          },
+          {
+            "name": "continuum:RepositoryName",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-continuum_RepositoryName"
           }
         ],
         "description": "Grants permission to update an environment",
@@ -116727,7 +117581,12 @@
       "UpdatePentest": {
         "access_level": "Write",
         "action_name": "continuum:UpdatePentest",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to update a penetration test",
         "resource_types": [
           {
@@ -116740,7 +117599,12 @@
       "UpdatePentestDiscoveredDomains": {
         "access_level": "Write",
         "action_name": "continuum:UpdatePentestDiscoveredDomains",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to update the classification of domains discovered by a penetration test",
         "resource_types": [
           {
@@ -116753,7 +117617,12 @@
       "UpdatePentestFinding": {
         "access_level": "Write",
         "action_name": "continuum:UpdatePentestFinding",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
         "description": "Grants permission to update a penetration test finding",
         "resource_types": [
           {
@@ -116784,6 +117653,24 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-UpdatePentestIntegratedResources"
+      },
+      "UpdatePrivateConnectionCertificate": {
+        "access_level": "Write",
+        "action_name": "continuum:UpdatePrivateConnectionCertificate",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to update the certificate of a private connection",
+        "resource_types": [
+          {
+            "name": "private-connections*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-resource-private-connections"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html#list_continuum-action-UpdatePrivateConnectionCertificate"
       },
       "UpdateSupplyChainPolicy": {
         "access_level": "Write",
@@ -226878,6 +227765,24 @@
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-action-DescribeFHIRImportJob"
       },
+      "DescribeFHIRProviderMemberMatchJob": {
+        "access_level": "Read",
+        "action_name": "healthlake:DescribeFHIRProviderMemberMatchJob",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to describe a FHIR Provider Member Match Job",
+        "resource_types": [
+          {
+            "name": "datastore*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-resource-datastore"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-action-DescribeFHIRProviderMemberMatchJob"
+      },
       "ExpandValueSetWithGet": {
         "access_level": "Read",
         "action_name": "healthlake:ExpandValueSetWithGet",
@@ -227561,6 +228466,24 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-action-StartFHIRImportJob"
+      },
+      "StartFHIRProviderMemberMatchJob": {
+        "access_level": "Write",
+        "action_name": "healthlake:StartFHIRProviderMemberMatchJob",
+        "condition_keys": [
+          {
+            "name": "aws:ResourceTag/${TagKey}",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-aws_ResourceTag___TagKey_"
+          }
+        ],
+        "description": "Grants permission to begin a FHIR Provider Member Match Job",
+        "resource_types": [
+          {
+            "name": "datastore*",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-resource-datastore"
+          }
+        ],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_healthlake.html#list_healthlake-action-StartFHIRProviderMemberMatchJob"
       },
       "SubmitPreAuthClaim": {
         "access_level": "Write",
@@ -231953,6 +232876,14 @@
           }
         ],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html#list_iam-action-TagWorkloadIdentityTemplate"
+      },
+      "TestRequestAuthorizationPolicies": {
+        "access_level": "Read",
+        "action_name": "iam:TestRequestAuthorizationPolicies",
+        "condition_keys": [],
+        "description": "Grants permission to test how replacement policies would affect the authorization outcome of a captured access denied request",
+        "resource_types": [],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html#list_iam-action-TestRequestAuthorizationPolicies"
       },
       "UntagInstanceProfile": {
         "access_level": "Tagging, Write",
@@ -237084,7 +238015,12 @@
       "GetInvoicePDF": {
         "access_level": "Read",
         "action_name": "invoicing:GetInvoicePDF",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "invoicing:ContractId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-invoicing_ContractId"
+          }
+        ],
         "description": "Grants permission to get downloadable Invoice document pre-signed URL with supplemental documents",
         "resource_types": [],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-action-GetInvoicePDF"
@@ -237123,10 +238059,28 @@
         "resource_types": [],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-action-ListInvoiceCorrections"
       },
+      "ListInvoiceLineItems": {
+        "access_level": "Read",
+        "action_name": "invoicing:ListInvoiceLineItems",
+        "condition_keys": [
+          {
+            "name": "invoicing:ContractId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-invoicing_ContractId"
+          }
+        ],
+        "description": "Grants permission to list the line items of an invoice for your account or linked account",
+        "resource_types": [],
+        "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-action-ListInvoiceLineItems"
+      },
       "ListInvoiceSummaries": {
         "access_level": "Read",
         "action_name": "invoicing:ListInvoiceSummaries",
-        "condition_keys": [],
+        "condition_keys": [
+          {
+            "name": "invoicing:ContractId",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-invoicing_ContractId"
+          }
+        ],
         "description": "Grants permission to get Invoice summary information for your account or linked account",
         "resource_types": [],
         "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html#list_invoicing-action-ListInvoiceSummaries"
@@ -266562,10 +267516,6 @@
           {
             "name": "aws:ResourceTag/${TagKey}",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html#list_lambda-aws_ResourceTag___TagKey_"
-          },
-          {
-            "name": "lambda:Principal",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html#list_lambda-lambda_Principal"
           }
         ],
         "description": "Grants permission to detach a policy from an AWS Lambda resource, additionally requiring lambda:RemovePermission only for a function resource",
@@ -268047,10 +268997,6 @@
         "description": "Grants permission to attach a code signing config to an AWS Lambda function",
         "resource_types": [
           {
-            "name": "code signing config*",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html#list_lambda-resource-codesigningconfig"
-          },
-          {
             "name": "function*",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html#list_lambda-resource-function"
           }
@@ -268158,10 +269104,6 @@
           {
             "name": "aws:ResourceTag/${TagKey}",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html#list_lambda-aws_ResourceTag___TagKey_"
-          },
-          {
-            "name": "lambda:Principal",
-            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html#list_lambda-lambda_Principal"
           }
         ],
         "description": "Grants permission to attach a policy to an AWS Lambda resource, additionally requiring lambda:AddPermission and lambda:RemovePermission only for a function resource",
@@ -394515,6 +395457,10 @@
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html#list_sagemaker-sagemaker_MaxRuntimeInSeconds"
           },
           {
+            "name": "sagemaker:ModelMonitorJobDefinitionName",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html#list_sagemaker-sagemaker_ModelMonitorJobDefinitionName"
+          },
+          {
             "name": "sagemaker:NetworkIsolation",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html#list_sagemaker-sagemaker_NetworkIsolation"
           },
@@ -403663,6 +404609,10 @@
           {
             "name": "sagemaker:MaxRuntimeInSeconds",
             "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html#list_sagemaker-sagemaker_MaxRuntimeInSeconds"
+          },
+          {
+            "name": "sagemaker:ModelMonitorJobDefinitionName",
+            "reference_href": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html#list_sagemaker-sagemaker_ModelMonitorJobDefinitionName"
           },
           {
             "name": "sagemaker:NetworkIsolation",
